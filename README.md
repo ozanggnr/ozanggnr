@@ -55,28 +55,31 @@ Here is a curated selection of major projects spanning different programming par
 
 ---
 
-### 1. 🐺 Wolfee Analytics — Financial Intelligence & Stock Scanner
-[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-Framework-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://postgresql.org)
-[![Railway](https://img.shields.io/badge/Deploy-Railway-0B0D0E?style=flat-square&logo=railway&logoColor=white)](https://railway.app)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-wolfee--analytics.up.railway.app-success?style=flat-square&logo=render)](https://wolfee-analytics.up.railway.app/)
+### 1. 🐺 Wolfee Analytics — Personal Portfolio & Market Analytics Platform
+[![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Async-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://postgresql.org)
+[![Alembic](https://img.shields.io/badge/Migrations-Alembic-6BA81E?style=flat-square)](https://alembic.sqlalchemy.org)
+[![Fly.io](https://img.shields.io/badge/Deploy-Fly.io-8B5CF6?style=flat-square&logo=flydotio&logoColor=white)](https://fly.io)
+[![GitHub Actions](https://img.shields.io/badge/CI-GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)](https://github.com/ozanggnr/wolfee-analytic/actions)
+[![Live](https://img.shields.io/badge/Live-wolfee--analytic.fly.dev-success?style=flat-square)](https://wolfee-analytic.fly.dev)
 
-> **Full-stack financial analysis platform providing real-time dual-market tracking, algorithmic opportunity scanning, and AI-driven daily intelligence.**
+> **Full-stack investment tracker for Borsa Istanbul and US markets: record trades, see holdings and realised profit in TRY, and read indicators computed from real price history, Midas-style.**
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/ozanggnr/wolfee-analytic/main/frontend/logo.png" alt="Wolfee Analytics" width="520" />
 </p>
 
-* **Dual-Market Aggregation Engine**: Seamlessly tracks top liquid stocks from both **Borsa Istanbul (BIST 100)** and **US Global Markets** (Tech, Pharma, Energy), alongside precious metals (Gold, Silver, Copper) and exchange rates.
-* **Algorithmic Indicator & Scanner Pipeline**: Asynchronously computes **RSI (14-day)**, **20-day SMA**, and price volatility risk bands. An opportunity engine scans for favorable entry setups (e.g., oversold pullbacks during macro uptrends).
-* **Multi-Tier Caching & Failover Routing**: Built on FastAPI with a resilient scraping router that automatically fails over across market data providers (Yahoo Finance, Google Finance, Finnhub) with progressive client loading (`Quick Load` -> background sync).
-* **Hardened Security Architecture**: Enterprise-grade authentication with bcrypt (cost factor 12), sliding-window per-IP rate limiting, anti-enumeration responses, exponential backoff lockout defense, and strictly `HttpOnly SameSite=Strict` cookie session revocation.
-* **Reporting**: Automated Excel export system generating professional daily, weekly, and custom portfolio breakdown reports.
+* **Portfolio Ledger & P/L Engine**: Users create portfolios and record buy/sell transactions in an append-only ledger (voids are reversal rows, never deletes). Holdings, performance and realised profit are computed with weighted-average or FIFO cost basis using exact `Decimal` arithmetic. Overselling, including backdated sales, is rejected by replaying the full ledger.
+* **Multi-Currency Valuation**: Foreign positions are converted to TRY using Central Bank of Turkey (TCMB) selling rates. When a rate or quote is missing, the app reports an honest partial total and lists the unvalued positions instead of inventing a number.
+* **Real Indicators, No Fabricated Metrics**: 361 instruments (BIST 100, US equities, commodities) with daily closes stored in a `price_history` table. RSI (14), 20-day SMA and annualised volatility are computed only from real history. Without enough data, the UI shows "Not available".
+* **Guarded AI Insights**: Market and stock summaries (Gemini) are generated only from computed facts. They are descriptive, never buy/sell advice, pass through a guardrail check, and fall back to a template. Each response carries provenance (`generated_by`, `generated_at`, `inputs_as_of`, `is_fallback`) and a disclaimer.
+* **Security**: Invite-only registration with constant-time code comparison, bcrypt password hashing, CSRF protection, per-IP rate limiting and login lockout keyed on the edge-verified client IP (spoofed `X-Forwarded-For` is ignored), strict CORS, owner-scoped queries on every portfolio endpoint, and no secrets or tokens in logs.
+* **Production Engineering**: Alembic migrations as the single source of schema (tested up/down/up on PostgreSQL 16), idempotent instrument seeding on each release, UTC-normalised timestamps, hash-pinned dependencies, Docker on Fly.io, and a GitHub Actions pipeline running 650+ backend tests, PostgreSQL API tests and frontend tests.
+* **Formal, Mobile-First UI**: Vanilla JS frontend with a token-based design system (IBM Plex, WCAG AA contrast), a bottom tab bar and full-screen sheets on mobile, an Excel export, and escaping of every untrusted value rendered in HTML.
+* **Built with a Multi-Agent AI Workflow**: Developed by four coordinated Claude Code agents (architecture & integration, backend, quant/AI, frontend), each on its own git worktree. Shared API and database contracts, review gates and an integration branch keep the work consistent.
 
-🔗 **Repository:** [github.com/ozanggnr/wolfee-analytic](https://github.com/ozanggnr/wolfee-analytic) · 🌐 **Live App:** [wolfee-analytics.up.railway.app](https://wolfee-analytics.up.railway.app/)
-
----
+🔗 **Repository:** [github.com/ozanggnr/wolfee-analytic](https://github.com/ozanggnr/wolfee-analytic) · 🌐 **Live App:** [wolfee-analytic.fly.dev](https://wolfee-analytic.fly.dev) *(market views are public; accounts are invite-only)*
 
 ### 2. 📦 BestBefore — Digital Memory Box Platform
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES2024-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org)
