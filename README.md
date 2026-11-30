@@ -103,21 +103,23 @@ Here is a curated selection of major projects spanning different programming par
 
 ---
 
-### 3. 🎓 Campus App (Bilkent Campus) — Hyper-Local Campus Activity Hub
-[![Status](https://img.shields.io/badge/Status-Actively_Developing_🔨-FFA500?style=flat-square)](#)
-[![React Native](https://img.shields.io/badge/React_Native-Expo-61DAFB?style=flat-square&logo=react&logoColor=black)](https://reactnative.dev)
-[![Node.js](https://img.shields.io/badge/Node.js-Backend-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org)
-[![PostgreSQL](https://img.shields.io/badge/DB-SQLite_%7C_PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://postgresql.org)
-[![Firebase](https://img.shields.io/badge/Auth-Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black)](https://firebase.google.com)
+### 3. 🧩 notion-skills-mcp — Low-Token Skill Picker & Planner for Claude Code
+[![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Node.js](https://img.shields.io/badge/Node.js-22+-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org)
+[![MCP](https://img.shields.io/badge/Protocol-MCP-000000?style=flat-square&logo=anthropic&logoColor=white)](https://modelcontextprotocol.io)
+[![Notion API](https://img.shields.io/badge/Notion-API-000000?style=flat-square&logo=notion&logoColor=white)](https://developers.notion.com)
+[![npm](https://img.shields.io/npm/v/notion-skills-mcp?style=flat-square&logo=npm&color=CB3837)](https://www.npmjs.com/package/notion-skills-mcp)
+[![Open Source](https://img.shields.io/badge/License-MIT-green?style=flat-square)](https://github.com/ozanggnr/notion-skills-mcp/blob/main/LICENSE)
 
-> **A secure, university-tailored social activity and campus life platform designed specifically for Bilkent University students to connect spontaneously.**
+> **An MCP server that turns a Notion database of Claude Code skills into a fast, local skill picker and project planner. Each lookup costs ~150 tokens instead of ~12k for pasting the full list.**
 
-* **Currently in Active Development**: Developing both the native mobile frontend with React Native (Expo) and the modular Node.js REST API backend.
-* **Verified Campus Community**: Enforces university domain verification (`@ug.bilkent.edu.tr`) to guarantee a trusted, student-only environment free of outside spam.
-* **Dynamic Activity Creation & Matching**: Enables students to initiate spontaneous coffee meetups, library study groups, sports matches, and club events with category filtering and participant limits.
-* **Campus Coordinate Engine**: Integrates official Bilkent campus building codes, coordinates, and navigation landmarks directly with the activity feed.
-* **Dual-Engine Persistence**: Features an abstraction database adapter supporting embedded SQLite for rapid local testing and PostgreSQL for production concurrency, with full suite integration tests.
-* **UX & Localization**: Complete bilingual support (English 🇬🇧 / Turkish 🇹🇷) with theme switching (Light / Dark mode) and haptic response.
+* **The Problem**: With hundreds of Claude Code skills and slash commands, developers can't remember which one fits a task, and pasting the full list into every session wastes context and usage limits.
+* **Read-Once Cache**: Fetches the Notion database once, then serves it from a local cache. A warm start makes zero network calls, and the cache refreshes in full when it expires so deleted rows don't linger.
+* **Local BM25 Ranking Engine**: Hand-written BM25 with field weights, phrase synonyms ("tests first" → TDD), a boost for skills tagged with the task's stage, and a penalty for frameworks outside the user's stack. Matching needs no model call.
+* **Plan-First Workflow**: The `start_project` prompt writes a `PLAN.md` that gives each phase a skill and a Claude model (Opus / Sonnet / Haiku), plus handoff files so fresh sessions resume from files instead of long chat histories.
+* **Production-Grade Packaging**: `init` / `doctor` CLI that detects Notion columns automatically, secrets kept out of git history, 293 tests (~96% coverage), CI across Windows/macOS/Linux, published on npm.
+
+🔗 **Repository:** [github.com/ozanggnr/notion-skills-mcp](https://github.com/ozanggnr/notion-skills-mcp) · 📦 **npm:** [notion-skills-mcp](https://www.npmjs.com/package/notion-skills-mcp)
 
 ---
 
