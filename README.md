@@ -67,7 +67,7 @@ Here is a curated selection of major projects spanning different programming par
 > **Full-stack investment tracker covering BIST 100, S&P 500, commodities, Turkish gold and crypto: record trades, see holdings and realised profit in TRY, and read indicators and investor-method views computed from real price history.**
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ozanggnr/wolfee-analytic/main/frontend/logo.png" alt="Wolfee Analytics" width="520" />
+  <img src="https://raw.githubusercontent.com/ozanggnr/wolfee-analytic/main/docs/images/wolfee-logo.png" alt="Wolfee Analytics" width="420" />
 </p>
 
 * **Five Markets, ~760 Instruments**: BIST 100 and S&P 500 equities, commodities, Turkish gold (gram, çeyrek, yarım, tam, Cumhuriyet and more, with buy/sell prices) and the top crypto assets via Binance's public market data. Cross-market search also finds unlisted symbols (e.g. ASML), which stay tradable.
