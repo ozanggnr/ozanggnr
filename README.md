@@ -55,29 +55,29 @@ Here is a curated selection of major projects spanning different programming par
 
 ---
 
-### 1. 🐺 Wolfee Analytics — Personal Portfolio & Market Analytics Platform
+### 1. 🐺 Wolfee Analytics — Multi-Market Portfolio & Analytics Platform
 [![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
 [![FastAPI](https://img.shields.io/badge/FastAPI-Async-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://postgresql.org)
 [![Alembic](https://img.shields.io/badge/Migrations-Alembic-6BA81E?style=flat-square)](https://alembic.sqlalchemy.org)
+[![Gemini](https://img.shields.io/badge/AI-Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)](https://ai.google.dev)
 [![Fly.io](https://img.shields.io/badge/Deploy-Fly.io-8B5CF6?style=flat-square&logo=flydotio&logoColor=white)](https://fly.io)
-[![GitHub Actions](https://img.shields.io/badge/CI-GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)](https://github.com/ozanggnr/wolfee-analytic/actions)
 [![Live](https://img.shields.io/badge/Live-wolfee--analytic.fly.dev-success?style=flat-square)](https://wolfee-analytic.fly.dev)
 
-> **Full-stack investment tracker for Borsa Istanbul and US markets: record trades, see holdings and realised profit in TRY, and read indicators computed from real price history, Midas-style.**
+> **Full-stack investment tracker covering BIST 100, S&P 500, commodities, Turkish gold and crypto: record trades, see holdings and realised profit in TRY, and read indicators and investor-method views computed from real price history.**
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/ozanggnr/wolfee-analytic/main/frontend/logo.png" alt="Wolfee Analytics" width="520" />
 </p>
 
-* **Portfolio Ledger & P/L Engine**: Users create portfolios and record buy/sell transactions in an append-only ledger (voids are reversal rows, never deletes). Holdings, performance and realised profit are computed with weighted-average or FIFO cost basis using exact `Decimal` arithmetic. Overselling, including backdated sales, is rejected by replaying the full ledger.
-* **Multi-Currency Valuation**: Foreign positions are converted to TRY using Central Bank of Turkey (TCMB) selling rates. When a rate or quote is missing, the app reports an honest partial total and lists the unvalued positions instead of inventing a number.
-* **Real Indicators, No Fabricated Metrics**: 361 instruments (BIST 100, US equities, commodities) with daily closes stored in a `price_history` table. RSI (14), 20-day SMA and annualised volatility are computed only from real history. Without enough data, the UI shows "Not available".
-* **Guarded AI Insights**: Market and stock summaries (Gemini) are generated only from computed facts. They are descriptive, never buy/sell advice, pass through a guardrail check, and fall back to a template. Each response carries provenance (`generated_by`, `generated_at`, `inputs_as_of`, `is_fallback`) and a disclaimer.
-* **Security**: Invite-only registration with constant-time code comparison, bcrypt password hashing, CSRF protection, per-IP rate limiting and login lockout keyed on the edge-verified client IP (spoofed `X-Forwarded-For` is ignored), strict CORS, owner-scoped queries on every portfolio endpoint, and no secrets or tokens in logs.
-* **Production Engineering**: Alembic migrations as the single source of schema (tested up/down/up on PostgreSQL 16), idempotent instrument seeding on each release, UTC-normalised timestamps, hash-pinned dependencies, Docker on Fly.io, and a GitHub Actions pipeline running 650+ backend tests, PostgreSQL API tests and frontend tests.
-* **Formal, Mobile-First UI**: Vanilla JS frontend with a token-based design system (IBM Plex, WCAG AA contrast), a bottom tab bar and full-screen sheets on mobile, an Excel export, and escaping of every untrusted value rendered in HTML.
-* **Built with a Multi-Agent AI Workflow**: Developed by four coordinated Claude Code agents (architecture & integration, backend, quant/AI, frontend), each on its own git worktree. Shared API and database contracts, review gates and an integration branch keep the work consistent.
+* **Five Markets, ~760 Instruments**: BIST 100 and S&P 500 equities, commodities, Turkish gold (gram, çeyrek, yarım, tam, Cumhuriyet and more, with buy/sell prices) and the top crypto assets via Binance's public market data. Cross-market search also finds unlisted symbols (e.g. ASML), which stay tradable.
+* **Portfolio Ledger & P/L Engine**: Append-only transaction ledger with weighted-average or FIFO cost basis in exact `Decimal` arithmetic. Supports fractional crypto (8 decimals, USDT), gold by the piece or gram, and multi-currency valuation in TRY with honest partial totals when a rate or quote is missing.
+* **Investor Lenses (AI)**: Stocks, commodities and crypto can be viewed through named methods: Darvas Box, Turtle Trading, Seykota trend following and Minervini VCP. The rules are computed in code from stored price history; Gemini only phrases the result. A guardrail rejects any number not in the computed facts, position sizing or order-style advice, and falls back to a rule-based template. Every answer carries provenance and a disclaimer.
+* **Real Indicators Only**: 1+ year of daily history in PostgreSQL. RSI (14), 20-day SMA and annualised volatility are computed only from real closes; missing data shows "Not available" instead of an estimate.
+* **Rate-Aware Data Pipeline**: Market-hours refresh scheduling (held/watched symbols every 15 min, full lists hourly) keeps Yahoo Finance at ~7,300 requests/day, with Binance for crypto, a resumable chunked history backfill, and charts served from stored history instead of live calls.
+* **Security**: Invite-only registration, bcrypt, CSRF protection, per-IP rate limiting and login lockout keyed on the edge-verified client IP (spoofed `X-Forwarded-For` ignored), owner-scoped queries, and no secrets or tokens in logs.
+* **Production Engineering**: Alembic migrations rehearsed on production-shaped data, idempotent universe sync on every release, 1,000+ backend tests, 280+ PostgreSQL API tests and 120+ frontend tests (including a module-graph test that catches broken imports), deployed with Docker on Fly.io.
+* **Built with a Multi-Agent AI Workflow**: Developed by four coordinated Claude Code agents (architecture & integration, backend, quant/AI, frontend) on separate git worktrees, with shared API/database contracts, decision logs and review gates.
 
 🔗 **Repository:** [github.com/ozanggnr/wolfee-analytic](https://github.com/ozanggnr/wolfee-analytic) · 🌐 **Live App:** [wolfee-analytic.fly.dev](https://wolfee-analytic.fly.dev) *(market views are public; accounts are invite-only)*
 
